@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- Set character encoding for the document -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design for mobile devices -->
+    <title>RoboLogic</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.min.js"></script>
+
+    <!-- Link to the CSS stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='Basestyles.css') }}">
+    
+</head>
+<body>
+    <!-- Title Area -->
+    <header>
+        <a href="{{ url_for('index') }}" >
+            <h1>RoboLogic</h1>
+        </a>
+        <button id="menu-toggle">☰</button>
+    </header>
+
+    <!-- Sliding Menu -->
+    <nav id="menu" class="hidden">
+        <ul>
+            <li class="manu-option-frame" onclick="window.location.href='{{ url_for('index') }}'">
+                <a class="manu-option" href="{{ url_for('index') }}">Home</a>
+            </li>
+            <li class="manu-option-frame" onclick="window.location.href='{{ url_for('Page1') }}'">
+                <a class="manu-option" href="{{ url_for('Page1') }}">Page 1</a>
+            </li>
+            <li class="manu-option-frame" onclick="window.location.href='{{ url_for('Page2') }}'">
+                <a class="manu-option" href="{{ url_for('Page2') }}">Page 2</a>
+            </li>
+            <li class="manu-option-frame" onclick="window.location.href='{{ url_for('about') }}'">
+                <a class="manu-option" href="{{ url_for('about') }}">About</a>
+            </li>
+            
+        </ul>
+    </nav>
+
+
+    <!-- Link to the JavaScript file -->
+    <script src="{{ url_for('static', filename='Basescript.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylePage1.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    {% include 'base.html' %}
+    
+    <div id="element-container" class="grid-container"></div>
+    <div>{{ content2|safe }}</div>
+    <button id="edit">Edit</button>
+    <button id="new">New</button>
+    <select id="name-select">
+        {% for filename in filenames %}
+            <option value="{{ filename }}" {% if interface == filename %} selected {% endif %}>
+                {{ filename }}
+            </option>
+        {% endfor %}
+    </select>
+    
+    <script src="{{ url_for('static', filename='scriptPage1.js') }}"></script>
+    
+</body>
+</html>
